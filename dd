@@ -1,0 +1,28 @@
+$repoUrl = Read-Host "请输入 GitHub 仓库地址 (例如: https://github.com/你的用户名/yifeng-website.git)"
+if (-not $repoUrl) {
+    Write-Host "请先在 GitHub 上创建仓库!"
+    exit 1
+}
+
+$git = "C:\Users\18534\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd\git.exe"
+$deployDir = "C:\Users\18534\Documents\Codex\2026-07-02\da\outputs\yifeng-website"
+
+Write-Host "正在部署到 GitHub..."
+cd $deployDir
+& $git remote add origin $repoUrl 2>$null
+& $git push -u origin main
+
+if ($LASTEXITCODE -eq 0) {
+    Write-Host ""
+    Write-Host "✅ 推送成功!"
+    Write-Host "接下来去 GitHub 仓库的 Settings > Pages 开启 GitHub Pages:"
+    Write-Host "  Source -> Deploy from a branch"
+    Write-Host "  Branch -> main / (root)"
+    Write-Host "  点 Save，等 1-2 分钟网站就上线了!"
+} else {
+    Write-Host ""
+    Write-Host "❌ 推送失败，可能是:"
+    Write-Host "  1. 仓库地址不对"
+    Write-Host "  2. 没有 GitHub 登录权限"
+    Write-Host "  请检查后重试"
+}
